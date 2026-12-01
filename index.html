@@ -20,12 +20,13 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-header{background:var(--navy);color:#fff;padding:clamp(28px,6vw,56px) max(5vw,18px) clamp(34px,6vw,60px);text-align:center;position:relative;overflow:hidden}
+header{background:#fff;color:#034ea2;padding:clamp(28px,6vw,56px) max(5vw,18px) clamp(34px,6vw,60px);text-align:center;position:relative;overflow:hidden}
 header::after{content:"";position:absolute;inset:auto -10% -60px;height:120px;background:var(--blue);border-radius:50% 50% 0 0;opacity:.35}
 .ev{font-size:13px;font-weight:600;opacity:.8;margin:0 0 18px}
-.mark{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
-.mark svg{width:clamp(56px,13vw,92px);height:auto;flex:none}
-h1{font:400 clamp(40px,11vw,84px)/1 "Lilita One",Montserrat,sans-serif;margin:0;letter-spacing:.5px;text-wrap:balance}
+h1{margin:0;position:relative;z-index:1}
+.logo{display:block;width:min(100%,520px);height:auto;margin:0 auto}
+header{border-bottom:4px solid #034ea2}
+header::after{background:#034ea2;opacity:.08}
 .sub{margin:16px auto 0;max-width:34ch;font-weight:600;font-size:clamp(15px,3.8vw,18px);text-wrap:balance;position:relative;z-index:1}
 main{max-width:980px;margin:0 auto;padding:clamp(22px,4vw,44px) max(4vw,14px) 20px}
 .lead{margin:0 0 16px;font-weight:700;font-size:17px}
@@ -59,10 +60,7 @@ body.poster #home{display:none}body.poster #pv{display:block}
 <div id="home">
 <header>
   <p class="ev">Expo Ingenierías 2026 · Tec de Monterrey</p>
-  <div class="mark">
-    <svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 6 4 46h12v38h68V46h12z" fill="#fff"/><path d="M50 6 4 46h12" fill="none"/><rect x="66" y="12" width="10" height="20" fill="#fff"/><circle cx="50" cy="56" r="15" fill="#0f3563"/><path d="M50 46v8m-5 3 5-3 5 3m-5-3v10" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
-    <h1>HOME SWEET CODE</h1>
-  </div>
+  <h1><img class="logo" src="logo.png" alt="Home Sweet Code · Smart Living" width="1000" height="477"></h1>
   <p class="sub">Sala inteligente IoT que ajusta el confort según el perfil de cada usuario</p>
 </header>
 <main>
