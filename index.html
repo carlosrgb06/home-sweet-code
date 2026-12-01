@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Sweet Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly expo booth, confident and quick — a visitor has 5 seconds
+   IDEA: the house's front door; each tile is a room you walk into
+   PICTURE: the house mark + four big doors (the hub itself is the picture)
+   COLOUR and TYPE: the poster's own navy / mid blue / bright blue + white; Lilita One + Montserrat
+   LAYOUT: navy header band, 2x2 grid of doors (1 column on narrow phones), poster view on #poster */
+:root{color-scheme:light dark;
+--navy:#0f3563;--blue:#2c69b0;--bright:#1f7ae0;--pale:light-dark(#e7eef8,#16253a);
+--bg:light-dark(#f4f7fb,#0a1626);--card:light-dark(#ffffff,#12233b);--ink:light-dark(#0f2440,#e9f0fa);--soft:light-dark(#4a5d78,#a9bbd3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{background:var(--navy);color:#fff;padding:clamp(28px,6vw,56px) max(5vw,18px) clamp(34px,6vw,60px);text-align:center;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -10% -60px;height:120px;background:var(--blue);border-radius:50% 50% 0 0;opacity:.35}
+.ev{font-size:13px;font-weight:600;opacity:.8;margin:0 0 18px}
+.mark{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.mark svg{width:clamp(56px,13vw,92px);height:auto;flex:none}
+h1{font:400 clamp(40px,11vw,84px)/1 "Lilita One",Montserrat,sans-serif;margin:0;letter-spacing:.5px;text-wrap:balance}
+.sub{margin:16px auto 0;max-width:34ch;font-weight:600;font-size:clamp(15px,3.8vw,18px);text-wrap:balance;position:relative;z-index:1}
+main{max-width:980px;margin:0 auto;padding:clamp(22px,4vw,44px) max(4vw,14px) 20px}
+.lead{margin:0 0 16px;font-weight:700;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.door{display:flex;flex-direction:column;gap:10px;min-height:178px;padding:20px;border-radius:18px;background:var(--card);text-decoration:none;
+ box-shadow:0 1px 0 rgba(15,53,99,.08),0 8px 24px -14px rgba(15,53,99,.45);border:2px solid transparent;transition:transform .18s ease,border-color .18s}
+.door:hover,.door:focus-visible{transform:translateY(-3px);border-color:var(--bright);outline:none}
+.door:active{transform:scale(.98)}
+.ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--pale);color:var(--bright)}
+.ic svg{width:28px;height:28px}
+.door:nth-child(1) .ic{background:var(--bright);color:#fff}
+.door h2{font:400 26px/1.05 "Lilita One",Montserrat,sans-serif;margin:4px 0 0;color:var(--ink)}
+.door p{margin:0;color:var(--soft);font-size:14px;line-height:1.4;flex:1}
+.go{font-size:14px;font-weight:700;color:var(--bright);display:flex;align-items:center;gap:6px}
+footer{max-width:980px;margin:0 auto;padding:18px max(4vw,14px) 36px;color:var(--soft);font-size:13px;text-align:center}
+footer b{color:var(--ink);font-weight:600}
+/* poster view */
+#pv{display:none}
+body.poster #home{display:none}body.poster #pv{display:block}
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(4vw,12px);background:var(--navy);color:#fff}
+.bar a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.12);text-decoration:none;font-weight:700;font-size:15px}
+.bar span{font:400 20px/1 "Lilita One",sans-serif}
+.pwrap{max-width:1100px;margin:0 auto;padding:12px}
+.pwrap img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 10px 30px -18px rgba(0,0,0,.6);background:#fff}
+.hint{text-align:center;color:var(--soft);font-size:13px;margin:10px 0 24px}
+@media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}.door{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}.door h2{margin:0;flex:1}.door p{flex-basis:100%}.go{display:none}}
+@media(prefers-reduced-motion:reduce){.door{transition:none}.door:hover{transform:none}}
+</style>
+</head>
+<body>
+<div id="home">
+<header>
+  <p class="ev">Expo Ingenierías 2026 · Tec de Monterrey</p>
+  <div class="mark">
+    <svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 6 4 46h12v38h68V46h12z" fill="#fff"/><path d="M50 6 4 46h12" fill="none"/><rect x="66" y="12" width="10" height="20" fill="#fff"/><circle cx="50" cy="56" r="15" fill="#0f3563"/><path d="M50 46v8m-5 3 5-3 5 3m-5-3v10" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+    <h1>HOME SWEET CODE</h1>
+  </div>
+  <p class="sub">Sala inteligente IoT que ajusta el confort según el perfil de cada usuario</p>
+</header>
+<main>
+  <p class="lead">¿Qué quieres ver?</p>
+  <nav class="grid">
+    <a class="door" href="https://datastudio.google.com/reporting/21a44116-4622-4761-a09f-c6e226c25c5e">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+      <h2>Dashboard</h2><p>Temperatura, luz, puerta y accesos de la sala en vivo.</p><span class="go">Abrir →</span></a>
+    <a class="door" href="https://canva.link/16j6ia3d49r5hlr">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/></svg></span>
+      <h2>Pitch</h2><p>La propuesta de venta: problema, solución y por qué importa.</p><span class="go">Abrir →</span></a>
+    <a class="door" href="#poster">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="1.5"/><path d="M8 6h8M8 10h8M8 14h5" stroke-linecap="round"/></svg></span>
+      <h2>Póster</h2><p>Arquitectura, sensores, reglas de control y resultados.</p><span class="go">Ver →</span></a>
+    <a class="door" href="https://youtu.be/fuBvMjzDa-w">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      <h2>Video</h2><p>La maqueta funcionando, de la credencial a la persiana.</p><span class="go">Reproducir →</span></a>
+  </nav>
+</main>
+<footer>
+  <b>TC1004B Implementación de Internet de las Cosas</b><br>
+  Gael Quintanilla · Carlos Reyes · Thelma Rivas · Chelsie Aguilera · Mario Aguilar
+</footer>
+</div>
+
+<div id="pv">
+  <div class="bar"><a href="#">← Volver</a><span>Póster</span></div>
+  <div class="pwrap"><img src="poster.jpg" alt="Póster Home Sweet Code, Expo Ingenierías 2026" loading="lazy"></div>
+  <p class="hint">Pellizca para hacer zoom</p>
+</div>
+
+<script>
+{
+  const route=()=>{const p=location.hash==="#poster";document.body.classList.toggle("poster",p);window.scrollTo(0,0)};
+  window.addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
